@@ -1,0 +1,8 @@
+{
+  "extends": "@service-desk/config/tsconfig/node.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "types": ["node"]
+  },
+  "include": ["src", "scripts", "prisma/seed.ts", "test"]
+}

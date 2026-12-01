@@ -1,0 +1,35 @@
+{
+  "name": "service-desk",
+  "private": true,
+  "packageManager": "pnpm@10.15.0",
+  "engines": {
+    "node": ">=22.12",
+    "pnpm": ">=10"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "eslint .",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "test:coverage": "turbo run test:coverage",
+    "test:e2e": "playwright test",
+    "codegen": "pnpm --filter @service-desk/api build && pnpm --filter @service-desk/api openapi && pnpm --filter @service-desk/web codegen",
+    "db:push": "pnpm --filter @service-desk/api db:push",
+    "db:migrate": "pnpm --filter @service-desk/api db:migrate",
+    "db:seed": "pnpm --filter @service-desk/api db:seed",
+    "db:setup": "pnpm --filter @service-desk/api db:push && pnpm --filter @service-desk/api db:seed",
+    "test:e2e:shots": "CAPTURE_SHOTS=1 playwright test e2e/screenshots.spec.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^22.19.7",
+    "eslint": "^10.16.0",
+    "eslint-plugin-vue": "^10.13.0",
+    "globals": "^17.15.0",
+    "typescript-eslint": "^8.74.0",
+    "turbo": "^2.11.13",
+    "typescript": "5.9.3"
+  }
+}

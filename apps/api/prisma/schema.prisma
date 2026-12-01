@@ -1,0 +1,105 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  requester
+  agent
+  admin
+
+  @@map("role")
+}
+
+enum TicketStatus {
+  open
+  in_progress
+  resolved
+  closed
+
+  @@map("ticket_status")
+}
+
+enum TicketPriority {
+  low
+  medium
+  high
+  urgent
+
+  @@map("ticket_priority")
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  email        String   @unique
+  name         String
+  passwordHash String   @map("password_hash")
+  role         Role     @default(requester)
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  authored  Ticket[]  @relation("TicketAuthor")
+  assigned  Ticket[]  @relation("TicketAssignee")
+  comments  Comment[]
+  categories Category[]
+
+  @@map("users")
+}
+
+model Category {
+  id        Int      @id @default(autoincrement())
+  name      String   @unique
+  slaHours  Int      @map("sla_hours")
+  created_by Int?    @map("created_by")
+
+  createdBy User?    @relation(fields: [created_by], references: [id])
+  tickets   Ticket[]
+
+  @@map("categories")
+}
+
+model Ticket {
+  id          Int            @id @default(autoincrement())
+  title       String
+  description String
+  status      TicketStatus   @default(open)
+  priority    TicketPriority
+  categoryId  Int?           @map("category_id")
+  authorId    Int            @map("author_id")
+  assigneeId  Int?           @map("assignee_id")
+  slaDueAt    DateTime?      @map("sla_due_at")
+  slaAlertSentAt DateTime?   @map("sla_alert_sent_at")
+  resolvedAt  DateTime?      @map("resolved_at")
+  createdAt   DateTime       @map("created_at")
+  updatedAt   DateTime       @updatedAt @map("updated_at")
+
+  category Category? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  author   User      @relation("TicketAuthor", fields: [authorId], references: [id])
+  assignee User?     @relation("TicketAssignee", fields: [assigneeId], references: [id], onDelete: SetNull)
+  comments Comment[]
+
+  @@index([status])
+  @@index([priority])
+  @@index([slaDueAt])
+  @@index([assigneeId])
+  @@index([authorId])
+  @@index([createdAt])
+  @@map("tickets")
+}
+
+model Comment {
+  id        Int      @id @default(autoincrement())
+  body      String
+  ticketId  Int      @map("ticket_id")
+  authorId  Int      @map("author_id")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  ticket Ticket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  author User   @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  @@index([ticketId, createdAt])
+  @@map("comments")
+}

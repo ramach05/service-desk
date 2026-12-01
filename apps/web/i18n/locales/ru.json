@@ -1,0 +1,172 @@
+{
+  "common": {
+    "appName": "IT Service Desk",
+    "loading": "Загрузка…",
+    "save": "Сохранить",
+    "cancel": "Отмена",
+    "create": "Создать",
+    "delete": "Удалить",
+    "close": "Закрыть",
+    "back": "Назад",
+    "search": "Поиск",
+    "actions": "Действия",
+    "empty": "Ничего не найдено",
+    "all": "Все",
+    "none": "—",
+    "optional": "необязательно",
+    "language": "Язык",
+    "total": "Всего",
+    "yes": "Да",
+    "no": "Нет"
+  },
+  "nav": {
+    "tickets": "Заявки",
+    "newTicket": "Новая заявка",
+    "dashboard": "Дашборд",
+    "admin": "Администрирование",
+    "categories": "Категории",
+    "users": "Пользователи",
+    "logout": "Выйти",
+    "signedInAs": "Вы вошли как"
+  },
+  "auth": {
+    "loginTitle": "Вход в Service Desk",
+    "subtitle": "Единый вход для сотрудников и пользователей ИТ-службы",
+    "email": "Электронная почта",
+    "password": "Пароль",
+    "name": "Имя",
+    "login": "Войти",
+    "invalid": "Неверная почта или пароль",
+    "demoHint": "Демо-доступы",
+    "demoRequester": "Заявитель",
+    "demoAgent": "Агент",
+    "demoAdmin": "Администратор",
+    "emailRequired": "Укажите почту",
+    "passwordRequired": "Укажите пароль"
+  },
+  "role": {
+    "requester": "Заявитель",
+    "agent": "Агент",
+    "admin": "Администратор"
+  },
+  "status": {
+    "open": "Открыта",
+    "in_progress": "В работе",
+    "resolved": "Решена",
+    "closed": "Закрыта"
+  },
+  "priority": {
+    "low": "Низкий",
+    "medium": "Средний",
+    "high": "Высокий",
+    "urgent": "Срочный"
+  },
+  "tickets": {
+    "title": "Заявки",
+    "filters": "Фильтры",
+    "status": "Статус",
+    "priority": "Приоритет",
+    "category": "Категория",
+    "assignee": "Исполнитель",
+    "mine": "Только мои",
+    "sortBy": "Сортировка",
+    "sort": {
+      "createdAt": "По созданию",
+      "updatedAt": "По изменению",
+      "slaDueAt": "По дедлайну SLA"
+    },
+    "order": {
+      "asc": "По возрастанию",
+      "desc": "По убыванию"
+    },
+    "columns": {
+      "title": "Тема",
+      "status": "Статус",
+      "priority": "Приоритет",
+      "category": "Категория",
+      "assignee": "Исполнитель",
+      "sla": "SLA",
+      "updated": "Обновлено",
+      "author": "Автор"
+    },
+    "sla": {
+      "due": "Срок",
+      "breached": "SLA нарушен",
+      "atRisk": "Риск SLA",
+      "ok": "В срок"
+    },
+    "new": {
+      "title": "Новая заявка",
+      "ticketTitle": "Тема",
+      "description": "Описание",
+      "submit": "Отправить заявку"
+    },
+    "errors": {
+      "titleRequired": "Тема от 3 до 140 символов",
+      "descriptionRequired": "Описание от 5 до 4000 символов",
+      "priorityRequired": "Выберите приоритет",
+      "loadFailed": "Не удалось загрузить заявки"
+    }
+  },
+  "ticket": {
+    "notFound": "Заявка не найдена или недоступна",
+    "overview": "Сводка",
+    "description": "Описание",
+    "created": "Создана",
+    "updated": "Обновлена",
+    "author": "Автор",
+    "comments": "Комментарии",
+    "noComments": "Пока нет комментариев",
+    "commentPlaceholder": "Написать комментарий…",
+    "addComment": "Отправить",
+    "changeStatus": "Сменить статус",
+    "assign": "Назначить",
+    "unassigned": "Не назначен",
+    "selfAssign": "Взять себе",
+    "updatedToast": "Заявка обновлена",
+    "commentAdded": "Комментарий добавлен",
+    "actionFailed": "Действие не выполнено"
+  },
+  "dashboard": {
+    "title": "Дашборд агента",
+    "subtitle": "Сводка по всем заявкам службы",
+    "total": "Всего заявок",
+    "byStatus": "По статусам",
+    "byPriority": "По приоритетам",
+    "breached": "Нарушен SLA",
+    "atRisk": "Риск SLA",
+    "resolved7": "Решено за 7 дней",
+    "avgResolution": "Среднее время решения",
+    "unassigned": "Без исполнителя",
+    "hours": "ч"
+  },
+  "admin": {
+    "categoriesTitle": "Категории",
+    "categoriesHint": "Каталог категорий и override времени SLA.",
+    "newCategory": "Новая категория",
+    "name": "Название",
+    "slaHours": "SLA, часов",
+    "categoryCreated": "Категория создана",
+    "categoryDeleted": "Категория удалена",
+    "deleteCategoryConfirm": "Удалить категорию? Заявки в ней останутся без категории.",
+    "usersTitle": "Сотрудники",
+    "usersHint": "Список агентов и администраторов службы.",
+    "users": {
+      "email": "Почта",
+      "name": "Имя",
+      "role": "Роль",
+      "created": "Создан"
+    }
+  },
+  "pagination": {
+    "label": "{from}–{to} из {total}",
+    "prev": "Назад",
+    "next": "Вперёд",
+    "page": "Стр. {page}"
+  },
+  "realtime": {
+    "connected": "Онлайн",
+    "disconnected": "Оффлайн",
+    "connecting": "Подключение…"
+  }
+}

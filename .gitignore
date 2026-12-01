@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.next/
+.nuxt/
+.output/
+.turbo/
+coverage/
+playwright-report/
+test-results/
+*.log
+.env
+.env.local
+.DS_Store
+apps/api/generated/prisma/
+*.tsbuildinfo

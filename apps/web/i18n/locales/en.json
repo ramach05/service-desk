@@ -1,0 +1,172 @@
+{
+  "common": {
+    "appName": "IT Service Desk",
+    "loading": "Loading…",
+    "save": "Save",
+    "cancel": "Cancel",
+    "create": "Create",
+    "delete": "Delete",
+    "close": "Close",
+    "back": "Back",
+    "search": "Search",
+    "actions": "Actions",
+    "empty": "Nothing found",
+    "all": "All",
+    "none": "—",
+    "optional": "optional",
+    "language": "Language",
+    "total": "Total",
+    "yes": "Yes",
+    "no": "No"
+  },
+  "nav": {
+    "tickets": "Tickets",
+    "newTicket": "New ticket",
+    "dashboard": "Dashboard",
+    "admin": "Administration",
+    "categories": "Categories",
+    "users": "Users",
+    "logout": "Sign out",
+    "signedInAs": "Signed in as"
+  },
+  "auth": {
+    "loginTitle": "Sign in to Service Desk",
+    "subtitle": "Single sign-in for staff and end users of the IT service",
+    "email": "Email",
+    "password": "Password",
+    "name": "Name",
+    "login": "Sign in",
+    "invalid": "Invalid email or password",
+    "demoHint": "Demo accounts",
+    "demoRequester": "Requester",
+    "demoAgent": "Agent",
+    "demoAdmin": "Administrator",
+    "emailRequired": "Email is required",
+    "passwordRequired": "Password is required"
+  },
+  "role": {
+    "requester": "Requester",
+    "agent": "Agent",
+    "admin": "Administrator"
+  },
+  "status": {
+    "open": "Open",
+    "in_progress": "In progress",
+    "resolved": "Resolved",
+    "closed": "Closed"
+  },
+  "priority": {
+    "low": "Low",
+    "medium": "Medium",
+    "high": "High",
+    "urgent": "Urgent"
+  },
+  "tickets": {
+    "title": "Tickets",
+    "filters": "Filters",
+    "status": "Status",
+    "priority": "Priority",
+    "category": "Category",
+    "assignee": "Assignee",
+    "mine": "Only mine",
+    "sortBy": "Sort by",
+    "sort": {
+      "createdAt": "Created",
+      "updatedAt": "Updated",
+      "slaDueAt": "SLA deadline"
+    },
+    "order": {
+      "asc": "Ascending",
+      "desc": "Descending"
+    },
+    "columns": {
+      "title": "Title",
+      "status": "Status",
+      "priority": "Priority",
+      "category": "Category",
+      "assignee": "Assignee",
+      "sla": "SLA",
+      "updated": "Updated",
+      "author": "Author"
+    },
+    "sla": {
+      "due": "Due",
+      "breached": "SLA breached",
+      "atRisk": "SLA at risk",
+      "ok": "On time"
+    },
+    "new": {
+      "title": "New ticket",
+      "ticketTitle": "Title",
+      "description": "Description",
+      "submit": "Submit ticket"
+    },
+    "errors": {
+      "titleRequired": "Title must be 3–140 characters",
+      "descriptionRequired": "Description must be 5–4000 characters",
+      "priorityRequired": "Choose a priority",
+      "loadFailed": "Failed to load tickets"
+    }
+  },
+  "ticket": {
+    "notFound": "Ticket not found or not accessible",
+    "overview": "Overview",
+    "description": "Description",
+    "created": "Created",
+    "updated": "Updated",
+    "author": "Author",
+    "comments": "Comments",
+    "noComments": "No comments yet",
+    "commentPlaceholder": "Write a comment…",
+    "addComment": "Send",
+    "changeStatus": "Change status",
+    "assign": "Assign",
+    "unassigned": "Unassigned",
+    "selfAssign": "Assign to me",
+    "updatedToast": "Ticket updated",
+    "commentAdded": "Comment added",
+    "actionFailed": "Action failed"
+  },
+  "dashboard": {
+    "title": "Agent dashboard",
+    "subtitle": "Aggregates across all service tickets",
+    "total": "Total tickets",
+    "byStatus": "By status",
+    "byPriority": "By priority",
+    "breached": "SLA breached",
+    "atRisk": "SLA at risk",
+    "resolved7": "Resolved in 7 days",
+    "avgResolution": "Avg. resolution time",
+    "unassigned": "Unassigned",
+    "hours": "h"
+  },
+  "admin": {
+    "categoriesTitle": "Categories",
+    "categoriesHint": "Category catalog and per-category SLA override.",
+    "newCategory": "New category",
+    "name": "Name",
+    "slaHours": "SLA hours",
+    "categoryCreated": "Category created",
+    "categoryDeleted": "Category deleted",
+    "deleteCategoryConfirm": "Delete this category? Its tickets will stay without a category.",
+    "usersTitle": "Staff",
+    "usersHint": "Agents and administrators of the service.",
+    "users": {
+      "email": "Email",
+      "name": "Name",
+      "role": "Role",
+      "created": "Created"
+    }
+  },
+  "pagination": {
+    "label": "{from}–{to} of {total}",
+    "prev": "Previous",
+    "next": "Next",
+    "page": "Page {page}"
+  },
+  "realtime": {
+    "connected": "Online",
+    "disconnected": "Offline",
+    "connecting": "Connecting…"
+  }
+}
