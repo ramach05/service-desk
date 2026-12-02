@@ -3,12 +3,12 @@ import { Prisma, TicketStatus } from '@prisma/client';
 import { SLA_WARNING_HOURS } from '@service-desk/shared';
 
 import { PrismaService } from '../prisma/prisma.service.js';
+import { MEAN_RESOLUTION_WINDOW_DAYS, RESOLVED_RECENT_WINDOW_DAYS, windowStart } from './metrics-window.js';
 import type { TicketCreateData, TicketDetailView, TicketListView, TicketPatch, TicketView } from './ticket.model.js';
 import type { TicketListFilter, TicketMetricsData, TicketsRepository } from './tickets.repository.js';
 
 const ACTIVE: TicketStatus[] = [TicketStatus.open, TicketStatus.in_progress];
 const HOUR_MS = 3_600_000;
-const DAY_MS = 24 * HOUR_MS;
 
 const ticketInclude = { category: true, author: true, assignee: true } as const satisfies Prisma.TicketInclude;
 const listInclude = { ...ticketInclude, _count: { select: { comments: true } } } as const;
@@ -64,12 +64,12 @@ export class PrismaTicketsRepository implements TicketsRepository {
           where: { status: { in: ACTIVE }, slaDueAt: { gte: now, lte: new Date(now.getTime() + SLA_WARNING_HOURS * HOUR_MS) } },
         }),
         this.prisma.ticket.count({ where: { status: TicketStatus.open, assigneeId: null } }),
-        this.prisma.ticket.count({ where: { resolvedAt: { gte: new Date(now.getTime() - 7 * DAY_MS) } } }),
-        this.prisma.$queryRaw<{ avg: number | string | null }[]>`
-          SELECT AVG(EXTRACT(EPOCH FROM (resolved_at - created_at)) * 1000) AS avg
+        this.prisma.ticket.count({ where: { resolvedAt: { gte: windowStart(now, RESOLVED_RECENT_WINDOW_DAYS) } } }),
+        this.prisma.$queryRaw<{ avg: number | null }[]>`
+          SELECT AVG(EXTRACT(EPOCH FROM (resolved_at - created_at)) * 1000)::float8 AS avg
           FROM tickets
           WHERE resolved_at IS NOT NULL
-            AND resolved_at >= ${new Date(now.getTime() - 30 * DAY_MS)}
+            AND resolved_at >= ${windowStart(now, MEAN_RESOLUTION_WINDOW_DAYS)}
         `,
       ]);
 
