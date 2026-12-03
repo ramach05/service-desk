@@ -2,8 +2,9 @@
 
 🇬🇧 **English** | [🇷🇺 Русский](README.ru.md)
 
-A fullstack help-desk portal built to production standards: a pnpm + Turborepo monorepo with a
-**Nuxt 4 (Vue 3) SPA** and a **NestJS 12 API** over **PostgreSQL + Prisma**. Role-based access
+**Vue 3 on the front, NestJS on the back**: a fullstack help-desk portal built to production
+standards — a pnpm + Turborepo monorepo with a **Nuxt 4 (Vue 3, Composition API, Pinia)** SPA and a
+**NestJS 12 API** over **PostgreSQL + Prisma**. Role-based access
 (requester / agent / admin), a computed **SLA engine**, a **socket.io realtime** channel that pushes
 ticket changes to every open list, and a **BullMQ** queue driving SLA scans and simulated
 notifications. Auth is JWT access tokens plus a rotating httpOnly refresh cookie. EN/RU UI, server-side
@@ -15,9 +16,11 @@ and Playwright e2e against a real Postgres.
 [![Node](https://img.shields.io/badge/node-%E2%89%A5%2022-3c873a)](.nvmrc)
 [![pnpm](https://img.shields.io/badge/pnpm-10.15-orange)](package.json)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6)](packages/config/tsconfig/base.json)
-[![Tests](https://img.shields.io/badge/tests-79%20Vitest%20%2B%205%20Playwright-brightgreen)](#testing)
+[![Tests](https://img.shields.io/badge/tests-82%20Vitest%20%2B%205%20Playwright-brightgreen)](#testing)
+[![Vue 3](https://img.shields.io/badge/Vue-3-4FC08D?logo=vuedotjs)](apps/web)
+[![Nuxt 4](https://img.shields.io/badge/Nuxt-4-020421?logo=nuxt)](apps/web)
 
-**Contents**: [Screens](#screens) · [Features](#features) · [Architecture](#architecture) ·
+**Contents**: [Screens](#screens) · [Why this project](#why-this-project) · [Features](#features) · [Architecture](#architecture) ·
 [Stack & why](#stack--why) · [Auth & RBAC](#auth--rbac) · [SLA & queues](#sla--queues) ·
 [Realtime](#realtime) · [Testing](#testing) · [CI](#ci) · [Quick start](#quick-start) ·
 [Commands](#commands) · [Trade-offs](#trade-offs) · [Roadmap](#roadmap) · [Author](#author)
@@ -32,6 +35,13 @@ dashboard · admin catalog. Captured from the production build by `pnpm test:e2e
 | ![Login](docs/screenshots/login.png) | ![Tickets](docs/screenshots/tickets.png) |
 | **Ticket detail** — comments + role-gated actions | **Agent dashboard** — SLA and workload metrics |
 | ![Ticket](docs/screenshots/ticket.png) | ![Dashboard](docs/screenshots/dashboard.png) |
+
+## Why this project
+
+My first production-grade app on **Vue 3 + Nuxt 4**, written after years of React. The code uses the
+framework's own toolkit — `<script setup>` components, Pinia stores, Nuxt route middleware and i18n —
+instead of re-enacting React patterns in Vue. The NestJS side keeps the fullstack bar: a typed
+OpenAPI contract, queues, realtime, and tests that gate every merge.
 
 ## Features
 
@@ -140,7 +150,7 @@ is unavailable the app degrades to plain request/response — nothing breaks, up
 ## Testing
 
 ```
-79 Vitest unit tests — shared 23 · api 42 (services, guards, SLA processor, with fake repositories)
+82 Vitest unit tests — shared 23 · api 45 (services, guards, SLA processor, metrics windows, with fake repositories)
                      · web 14 (auth store, SLA tags, date/relative formatters)
 5 Playwright e2e flows on production builds — login + redirect guard, requester create, agent status change, realtime
 ```
